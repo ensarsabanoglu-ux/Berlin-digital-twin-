@@ -1,60 +1,145 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Berlin Digital Twin</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #101827;
-            color: white;
-        }
-        header {
-            padding: 25px;
-            background: #17243a;
-            text-align: center;
-        }
-        main {
-            padding: 25px;
-            max-width: 900px;
-            margin: auto;
-        }
-        .panel {
-            background: #1d2b42;
-            padding: 20px;
-            border-radius: 12px;
-            margin-top: 20px;
-        }
-        .status {
-            color: #55df9a;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlin Digital Twin</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    background: #243650;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.panel {
+    background: #1d2b42;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.status {
+    color: #55df9a;
+}
+
+iframe {
+    width: 100%;
+    height: 600px;
+    border: 0;
+    border-radius: 10px;
+    background: #243650;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #9baac0;
+}
+
+@media (max-width: 600px) {
+    iframe {
+        height: 480px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <header>
-        <h1>Berlin Digital Twin</h1>
-        <p>Digitales Abbild der Hauptstadt</p>
-    </header>
 
-    <main>
-        <div class="panel">
-            <h2>Projektübersicht</h2>
-            <p>Willkommen in unserem digitalen Berlin.</p>
-            <p class="status">● System in Entwicklung</p>
-        </div>
+<header>
+    <h1>Berlin Digital Twin</h1>
+    <p>Digitales Abbild der Hauptstadt</p>
+    <p class="status">● Plattform in Entwicklung</p>
+</header>
 
-        <div class="panel">
-            <h2>Geplante Funktionen</h2>
-            <ul>
-                <li>Interaktive 3D-Stadt</li>
-                <li>Gebäudemodelle</li>
-                <li>Verkehrssimulation</li>
-                <li>Echtzeitdaten</li>
-                <li>KI-gestützte Analyse</li>
-            </ul>
-        </div>
-    </main>
+<nav>
+    <a href="#overview">Übersicht</a>
+    <a href="#map">Stadtkarte</a>
+    <a href="#future">Zukunft</a>
+</nav>
+
+<main>
+
+<section class="panel" id="overview">
+    <h2>Projektübersicht</h2>
+    <p>
+        Willkommen auf unserer digitalen Plattform
+        für Berlin.
+    </p>
+    <p>
+        Unser Ziel ist ein digitaler Zwilling der Stadt
+        mit geografischen Daten, Gebäuden,
+        Verkehr und Simulationen.
+    </p>
+</section>
+
+<section class="panel" id="map">
+    <h2>Interaktive Berlin-Karte</h2>
+    <p>Erkunde unsere aktuelle Kartenbasis.</p>
+
+    <iframe
+        src="game/map.html"
+        title="Interaktive Berlin-Karte"
+        loading="lazy">
+    </iframe>
+</section>
+
+<section class="panel" id="future">
+    <h2>Geplante Funktionen</h2>
+    <ul>
+        <li>Realistische 3D-Stadtmodelle</li>
+        <li>Gebäudedaten</li>
+        <li>Verkehrssimulation</li>
+        <li>Echtzeitinformationen</li>
+        <li>KI-gestützte Stadtanalyse</li>
+    </ul>
+</section>
+
+</main>
+
+<footer>
+    Berlin Digital Twin – Entwicklungsprojekt
+</footer>
+
 </body>
 </html>
