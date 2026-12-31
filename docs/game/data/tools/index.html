@@ -45,6 +45,9 @@ nav {
     background: #243650;
     padding: 16px;
     text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
 }
 
 nav a {
@@ -80,6 +83,7 @@ main {
     width: 100%;
     overflow: hidden;
     border-radius: 12px;
+    background: #243650;
 }
 
 iframe {
@@ -87,7 +91,6 @@ iframe {
     width: 100%;
     height: 700px;
     border: none;
-    background: #243650;
 }
 
 footer {
@@ -109,6 +112,10 @@ footer {
 
     iframe {
         height: 550px;
+    }
+
+    main {
+        padding: 12px;
     }
 }
 </style>
@@ -148,11 +155,13 @@ footer {
 <section class="panel" id="map">
     <h2>Interaktive Berlin-Karte</h2>
 
-    <p>Erkunde unsere aktuelle Kartenbasis.</p>
+    <p>
+        Erkunde unsere aktuelle geografische Kartenbasis.
+    </p>
 
     <div class="map-container">
         <iframe
-            src="../../game/map.html"
+            src="../../map.html"
             title="Interaktive Berlin-Karte"
             loading="eager"
             allowfullscreen>
