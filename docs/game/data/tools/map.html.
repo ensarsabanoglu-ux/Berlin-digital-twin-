@@ -2,174 +2,236 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Berlin Digital Twin</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berlin Digital Twin – Interaktive Karte</title>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
 
-<style>
-body {
-    margin: 0;
-    background: #101827;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-header {
-    padding: 12px;
-    text-align: center;
-    background: #17243a;
-}
-#map {
-    height: min(78vh, 760px);
-    min-height: 480px;
-    width: 100%;
-}
-
-@media (max-width: 600px) {
-    #map {
-        height: 65vh;
-        min-height: 420px;
+  <style>
+    * {
+      box-sizing: border-box;
     }
-}
-#status {
-    padding: 10px;
-    text-align: center;
-    color: #55df9a;
-}
-</style>
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: #071426;
+      color: white;
+    }
+
+    header {
+      height: 65px;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0c2039;
+      border-bottom: 1px solid #244362;
+    }
+
+    header h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    header span {
+      font-size: 12px;
+      color: #8db9dc;
+    }
+
+    #map {
+      width: 100%;
+      height: calc(100% - 65px);
+      background: #142a40;
+    }
+
+    .info-panel {
+      position: absolute;
+      z-index: 1000;
+      top: 82px;
+      left: 12px;
+      max-width: 230px;
+      padding: 13px;
+      border-radius: 10px;
+      background: rgba(7, 20, 38, 0.94);
+      border: 1px solid #315575;
+      color: white;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .info-panel strong {
+      color: #63c8ff;
+    }
+
+    .status {
+      color: #a9d8ff;
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 8px;
+    }
+
+    @media (max-width: 600px) {
+      header h2 {
+        font-size: 15px;
+      }
+
+      header span {
+        font-size: 10px;
+      }
+
+      .info-panel {
+        max-width: 185px;
+        font-size: 11px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <!-- MAP-DEPLOYMENT-TEST-2027 -->
 
-<header>
-<h1>Berlin Digital Twin</h1>
-<p>Interactive City Model</p>
-</header>
+  <header>
+    <h2>Berlin Digital Twin</h2>
+    <span>INTERACTIVE CITY MAP</span>
+  </header>
 
-<div id="status">Lade Stadt- und Gebäudedaten ...</div>
-<div id="map"></div>
+  <div class="info-panel">
+    <strong>BERLIN DIGITAL TWIN</strong><br>
+    Interaktive Stadtkarte<br>
+    <span class="status" id="status">
+      Karte wird geladen ...
+    </span>
+  </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <div id="map"></div>
 
-<script>
-const map = L.map('map').setView([52.5219, 13.4132], 16);
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap contributors'
-}).addTo(map);
+  <script>
+    const map = L.map("map", {
+      zoomControl: true
+    }).setView([52.5219, 13.4132], 15);
 
-const places = [
-    ["Brandenburger Tor", 52.5163, 13.3777],
-    ["Reichstag", 52.5186, 13.3762],
-    ["Alexanderplatz", 52.5219, 13.4132],
-    ["Potsdamer Platz", 52.5096, 13.3760],
-    ["Hauptbahnhof", 52.5251, 13.3694]
-];
+    L.tileLayer(
+      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+      {
+        attribution: '&copy; OpenStreetMap contributors',
+        maxZoom: 19
+      }
+    ).addTo(map);
 
-places.forEach(place => {
-    L.marker([place[1], place[2]])
-    .addTo(map)
-    .bindPopup(place[0]);
-});
-
-async function loadBuildings() {
-    const status = document.getElementById('status');
-    const buildingLayer = L.layerGroup().addTo(map);
-
-    const query = `
-    [out:json][timeout:40];
-    way["building"](52.518,13.405,52.526,13.421);
-    out tags geom;
-    `;
-
-    const endpoints = [
-        'https://overpass-api.de/api/interpreter',
-        'https://overpass.kumi.systems/api/interpreter'
+    const places = [
+      {
+        name: "Brandenburger Tor",
+        coords: [52.5163, 13.3777]
+      },
+      {
+        name: "Reichstag",
+        coords: [52.5186, 13.3762]
+      },
+      {
+        name: "Alexanderplatz",
+        coords: [52.5219, 13.4132]
+      },
+      {
+        name: "Potsdamer Platz",
+        coords: [52.5096, 13.3760]
+      },
+      {
+        name: "Berlin Hauptbahnhof",
+        coords: [52.5251, 13.3694]
+      }
     ];
 
-    let lastError = null;
+    places.forEach(place => {
+      L.marker(place.coords)
+        .addTo(map)
+        .bindPopup("<strong>" + place.name + "</strong>");
+    });
 
-    for (const endpoint of endpoints) {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 45000);
+    async function loadBuildings() {
+      const status = document.getElementById("status");
 
+      const query = `
+        [out:json][timeout:20];
+        (
+          way["building"](52.518,13.405,52.526,13.421);
+        );
+        out geom;
+      `;
+
+      const endpoints = [
+        "https://overpass-api.de/api/interpreter",
+        "https://overpass.kumi.systems/api/interpreter"
+      ];
+
+      for (const endpoint of endpoints) {
         try {
-            status.textContent = 'Gebäudedaten werden geladen ...';
+          status.textContent = "Gebäudedaten werden geladen ...";
 
-            const response = await fetch(endpoint, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
-                },
-                body: new URLSearchParams({ data: query }),
-                signal: controller.signal
-            });
+          const response = await fetch(endpoint, {
+            method: "POST",
+            body: query
+          });
 
-            if (!response.ok) {
-                throw new Error('Overpass-Server antwortet mit HTTP ' + response.status);
-            }
+          if (!response.ok) {
+            throw new Error("Datenserver nicht erreichbar");
+          }
 
-            const data = await response.json();
+          const data = await response.json();
 
-            if (!data.elements || !Array.isArray(data.elements)) {
-                throw new Error('Unerwartetes Datenformat von Overpass');
-            }
+          data.elements.forEach(element => {
+            if (!element.geometry) return;
 
-            let count = 0;
+            const coordinates = element.geometry.map(point => [
+              point.lat,
+              point.lon
+            ]);
 
-            data.elements.forEach(building => {
-                if (!building.geometry || building.geometry.length < 4) return;
+            if (coordinates.length < 3) return;
 
-                const coordinates = building.geometry.map(point => [
-                    point.lat, point.lon
-                ]);
+            L.polygon(coordinates, {
+              color: "#43bfff",
+              weight: 1,
+              fillColor: "#176caa",
+              fillOpacity: 0.45
+            })
+            .addTo(map)
+            .bindPopup(
+              "Gebäude" +
+              (element.tags && element.tags.name
+                ? ": " + element.tags.name
+                : "")
+            );
+          });
 
-                const tags = building.tags || {};
-                const info = document.createElement('div');
+          status.textContent =
+            data.elements.length + " Gebäude geladen";
 
-                const name = document.createElement('b');
-                name.textContent = tags.name || 'Unbenanntes Gebäude';
-                info.appendChild(name);
+          return;
 
-                const type = document.createElement('p');
-                type.textContent = 'Typ: ' + (tags.building || 'Unbekannt');
-                info.appendChild(type);
-
-                const levels = document.createElement('p');
-                levels.textContent = 'Stockwerke: ' +
-                    (tags['building:levels'] || 'Keine Angabe');
-                info.appendChild(levels);
-
-                L.polygon(coordinates, {
-                    color: '#42a5f5',
-                    weight: 1,
-                    fillColor: '#2196f3',
-                    fillOpacity: 0.4
-                })
-                .addTo(buildingLayer)
-                .bindPopup(info);
-
-                count++;
-            });
-
-            status.textContent = count + ' Gebäude geladen';
-            return;
         } catch (error) {
-            lastError = error;
-            console.error('Fehler beim Laden von ' + endpoint, error);
-        } finally {
-            clearTimeout(timeout);
+          console.warn(error);
         }
+      }
+
+      status.textContent =
+        "Gebäudedaten momentan nicht verfügbar. Grundkarte bleibt aktiv.";
     }
 
-    status.textContent =
-        'Gebäudedaten momentan nicht verfügbar. Bitte später erneut versuchen.';
-    console.error('Alle Overpass-Server sind fehlgeschlagen:', lastError);
-}
-
-loadBuildings();
-</script>
-
+    map.whenReady(() => {
+      status.textContent = "Grundkarte erfolgreich geladen";
+      loadBuildings();
+    });
+  </script>
 </body>
 </html>
